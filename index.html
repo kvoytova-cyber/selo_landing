@@ -229,6 +229,12 @@ section:not(.cover){padding-block:clamp(82px,8.5vw,142px)}
 .closetext p{max-width:29em;margin:24px 0 30px}
 .map{position:relative;aspect-ratio:1200/944;isolation:isolate}
 .map:before{content:"";position:absolute;inset:0;background:var(--map) center/contain no-repeat;mix-blend-mode:multiply;filter:grayscale(1) sepia(.45) hue-rotate(133deg);opacity:.58;z-index:-1}
+/* Кадрируем только фон плана. Координаты меток и область нажатия не меняются. */
+.map:before{
+ clip-path:polygon(0 0,100% 0,100% 8%,84.9% 22.8%,86.1% 24.85%,
+   73.3% 36.0%,74.7% 38.6%,100% 16.4%,100% 100%,0 100%,
+   0 87.24%,25.1% 87.24%,25.1% 84.24%,0 84.24%);
+}
 .map{mix-blend-mode:multiply}
 .pin{position:absolute;top:var(--y);left:var(--x);border-radius:50%;width:40px;height:40px;background:var(--pine);transform:translate(-50%,-50%);color:white;display:grid;place-items:center;box-shadow:0 0 0 5px #f7fbf2,0 0 0 6px #234d4450;transition:box-shadow .3s}
 .pin:hover,.pin[aria-pressed=true]{box-shadow:0 0 0 6px #fff,0 0 0 13px #2c796839}
@@ -497,7 +503,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
      <p class="credit" id="credit">Борис Игдалов, художник-реставратор</p>
      <p id="afterquote" style="margin-top:16px">А когда одну из пропавших мозаик вернули в Царское Село, её новая версия была уже готова. Представьте, каково было впервые положить их рядом.</p>
     </div>
-    <a class="filmLink" href="https://rutube.ru/video/cefb41ca8ca3e8950d55bdb9fd549d39/" target="_blank" rel="noopener noreferrer"><svg class="playicon"><use href="#tri"/></svg>Услышать обоих в фильме музея</a>
+    <a class="filmLink" href="https://rutube.ru/video/cefb41ca8ca3e8950d55bdb9fd549d39/" target="_blank" rel="noopener noreferrer"><svg class="playicon"><use href="#tri"/></svg>Посмотреть репортаж</a>
     <p class="footnote">«Флорентийская мозаика: воссоздание и возвращение»<br>2023 год, 22 мин 19 с. Откроется на RUTUBE.</p>
   </div>
  </div>
@@ -539,7 +545,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
    <li><a target="_blank" rel="noopener noreferrer" href="https://www.pravmir.ru/hranitel-sokrovishh/">Борис Игдалов в интервью «Правмиру»</a></li>
    <li><a target="_blank" rel="noopener noreferrer" href="https://www.gazetametro.ru/articles/sokrovischa-spasennye-i-utrachennye-v-moskve-pokazyvajut-raritety-iz-tsarskogo-sela-05-12-2025">Рассказ Ираиды Ботт для Metro</a></li>
    <li><a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/cefb41ca8ca3e8950d55bdb9fd549d39/">Фильм музея на RUTUBE</a></li>
-   <li>Виды дворца и парка — из материалов проекта. Схема Царского Села — Nataturka.ru.</li>
+   <li>Виды дворца и парка — из материалов проекта. Схема Царского Села — Наталья Бондарева, Nataturka.ru.</li>
   </ul>
  </details>
 </dialog>
