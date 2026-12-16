@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e1edf0">
-<meta name="description" content="Попробуйте найти один репортаж среди 338 ГБ видеохроники Царского Села. Интерактивная история о людях, вернувших к жизни Янтарную комнату.">
+<meta name="description" content="Как превратить 338 ГБ видеохроники Царского Села в архив с поиском по смыслу? Найдите репортаж из Янтарной мастерской и узнайте, как реставраторы подбирали цвет янтаря.">
 <title>Архив времени — в кадре Царское Село</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' rx='25' fill='%2314312b'/%3E%3Ctext x='25' y='34' text-anchor='middle' fill='%23f4f3ea' font-family='serif' font-size='27'%3EЦ%3C/text%3E%3C/svg%3E">
 <style>
@@ -72,7 +72,7 @@ p{text-wrap:pretty}
 .headline{position:relative;z-index:2;align-self:center}
 .headline .eyebrow{margin-bottom:clamp(25px,2.25vw,38px);font-size:clamp(.76rem,.97vw,.94rem);letter-spacing:.16em}
 h1{font-size:clamp(6.6rem,min(10.24vw,17.4vh),10.85rem);line-height:.775;letter-spacing:-.055em;position:relative;left:-.039em}
-h1 em{display:block;letter-spacing:-.051em;font-weight:400;font-size:1.04em;margin-left:.23em;line-height:.95}
+h1 span{display:block;font-style:italic;letter-spacing:-.051em;font-weight:400;font-size:1.04em;margin-left:.23em;line-height:.95}
 .question{font:400 clamp(1.4rem,2.01vw,2.05rem)/1.2 var(--serif);max-width:16.5em;margin:clamp(22px,2.2vw,37px) 0 clamp(23px,2.32vw,36px);letter-spacing:-.015em}
 .cta.start{min-height:clamp(54px,4.4vw,70px);gap:15px;font-size:clamp(1rem,1.195vw,1.18rem);padding:0 2.3em;box-shadow:0 5px 13px #12292313}
 .playicon{width:.81em;height:1em;fill:currentColor;stroke-width:1}
@@ -124,38 +124,48 @@ section:not(.cover){padding-block:clamp(82px,8.5vw,142px)}
 .retry{width:32px;height:32px;display:grid;place-items:center;border:1px solid #fffcf266;border-radius:50%;transition:background .2s}
 .retry:hover{background:#ffffff2e}
 .retry .icon{width:18px}
-.folders{display:grid;grid-template-columns:repeat(3,1fr);padding:11px 15px 0;gap:5px;border-bottom:1px solid var(--rule);background:#e8eeed}
-.folder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 3px;border:1px solid transparent;border-radius:4px 4px 0 0;font-size:.9rem;position:relative;bottom:-1px}
-.folder:hover{background:#f8faf880}
-.folder[aria-pressed=true]{background:#fcfbf4;border-color:var(--rule);border-bottom-color:#fcfbf4}
-.folder i{display:block;height:30px;width:48px;position:relative;background:#b49a5d;border-radius:2px 3px 4px 4px;box-shadow:0 2px 3px #57402c24}
-.folder i:before,.folder i:after{content:"";position:absolute}
-.folder i:before{width:47%;height:8px;border-radius:3px 3px 0 0;top:-4px;left:0;background:#b49a5d}
-.folder i:after{bottom:0;left:0;right:0;top:6px;transform:skewX(-7deg);transform-origin:left bottom;background:linear-gradient(#f3d996,#e3b764);border-radius:3px;box-shadow:0 -3px 0 -1px #fffdef,0 -6px 0 -2px #fbf0d7}
-.folder[aria-pressed=true] i:after{transform:skewX(-15deg)}
-.filegrid{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.file{border:1px solid #adbfb9;border-radius:4px;display:grid;grid-template-columns:36% minmax(0,1fr);align-items:center;gap:11px;padding:10px;transition:background .2s;position:relative}
-.file .thumb{width:100%;aspect-ratio:1.25;background-position:50% 52%;background-size:cover;display:block;position:relative;border-radius:1px;overflow:hidden}
+.formats{display:flex;padding:0 12px;gap:12px;border-bottom:1px solid var(--rule);background:#eff3ef}
+.formats button{position:relative;min-height:48px;color:var(--faded);padding:0 8px;font-size:.95rem;font-weight:500;white-space:nowrap}
+.formats button[aria-pressed=true]{color:var(--pine)}
+.formats button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -1px;border-bottom:3px solid}
+.formats button:hover{color:var(--ink)}
+.filegrid{padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.file{min-width:0;display:block;position:relative;border-radius:3px;transition:opacity .3s,transform .25s;text-align:left}
+.file .thumb{width:100%;aspect-ratio:1.55;background-position:50% 52%;background-size:cover;display:block;position:relative;border-radius:3px;overflow:hidden}
 .thumb:after,.strip:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px)}
-.file:hover,.file[aria-pressed=true]{background:#e3eeee;border-color:var(--pine)}
-.file[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--pine)}
-.file strong{font:500 .93rem/1.26 var(--mono);display:block;overflow-wrap:anywhere}
-.file time{display:block;font:normal .85rem/1.3 var(--mono);color:var(--faded);margin-top:5px}
-.file[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;left:5px;color:#fff;background:var(--pine);border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px}
-.status{background:#f1f0e9;padding:14px 19px;border-top:1px solid #58776e38;line-height:1.4;font-size:.94rem;min-height:77px}
-#progress{max-width:89%}
+.thumb b,.thumb time,.recordimage time{font:500 .8rem/1.15 var(--mono);position:absolute;padding:3px 5px;background:#0a201dcf;color:white;z-index:1;border-radius:2px}
+.thumb b{top:6px;left:6px}
+.thumb time,.recordimage time{bottom:6px;right:6px}
+.file strong{font:500 clamp(.82rem,1.08vw,.97rem)/1.22 var(--mono);display:block;overflow-wrap:anywhere;padding-top:8px;letter-spacing:-.03em}
+.file:not(:disabled):hover{transform:translateY(-3px)}
+.file:not(:disabled):hover .thumb{outline:2px solid #477767;outline-offset:1px}
+.file.miss .thumb{outline:2px solid #985935;outline-offset:1px}
+.filegrid.matched .file{opacity:.34}
+.filegrid.matched .copy{opacity:1;z-index:1}
+.copy .thumb{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--pine)}
+.copy .thumb:before{content:"✓";position:absolute;top:5px;right:6px;color:#fff;background:var(--pine);border:1px solid #fff9;border-radius:50%;width:21px;height:21px;text-align:center;line-height:20px;z-index:2}
+.copy strong{font-weight:bold}
+.status{background:#f1f0e9;padding:14px 19px;border-top:1px solid #58776e38;line-height:1.4;font-size:.93rem;min-height:62px}
 .status .link{font-size:.875rem;flex:none}
-.footnote{font-size:.825rem;line-height:1.45;color:var(--faded)}
-.deskfoot{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;margin-top:25px}
-.deskfoot .link{font-size:1rem}
-.solve{padding:32px 26px}
-.solve h3{margin:18px 0 12px}
-.solve .cta{margin-top:20px}
-.matchpictures{height:94px;display:flex;align-items:center}
-.matchpictures i{background:var(--amber) center/cover;width:115px;aspect-ratio:1.32;transform:rotate(-5deg);border:4px solid white;box-shadow:0 2px 8px #0002;display:grid;align-content:end}
-.matchpictures i+i{margin-left:-17px;transform:rotate(3deg)}
-.matchpictures i:nth-child(3){transform:rotate(8deg)}
-.matchpictures b{color:white;background:#15241ccc;font:normal .81rem var(--mono);padding:2px 7px;width:fit-content}
+.footnote{font-size:.87rem;line-height:1.48;color:var(--faded)}
+.deskfoot{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;margin-top:22px}
+.deskfoot .link{font-size:.97rem}
+.solve,#record{padding:clamp(20px,2vw,32px)}
+.solve{background:#e5efeb;border-top:1px solid var(--rule)}
+.solve h3,#record h3{margin:0 0 12px;font-size:clamp(1.7rem,2.4vw,2.35rem)}
+.solve p,#record p{font-size:1rem}
+.solve .cta{margin-top:16px}
+#record{animation:appear .38s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bundle{display:grid;gap:22px;grid-template-columns:36% auto;align-items:center}
+.recordimage{width:100%;position:relative;aspect-ratio:1.14;background:var(--amber) center/cover;box-shadow:0 0 0 5px white,0 5px 12px #1124173d;transform:rotate(-2.2deg)}
+.bundle .eyebrow{margin-bottom:13px;font-size:.75rem}
+.versions{margin:24px auto}
+.versions>div{border-top:1px solid var(--rule);display:flex;gap:22px;align-items:center;padding:11px 0}
+.versions>div:last-child{border-bottom:1px solid var(--rule)}
+.versions dt{font-weight:500;min-width:60px}
+.versions dd{font:normal .94rem var(--mono)}
+#recordTitle{outline:none}
 /* Работа с одной записью */
 .dark{background:radial-gradient(ellipse at 10% 12%,#204c43,#103a32 60%,#0f342d);color:var(--paper)}
 .dark.grain:after{opacity:.075;mix-blend-mode:screen}
@@ -260,8 +270,8 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
 @media(min-width:1650px){.intro{padding-bottom:min(12vw,232px)}}
 @media(max-width:1180px){
   .nav{gap:20px}.nav>*{font-size:.91rem}.mast{gap:14px}.brand{gap:8px}.crest{width:47px}
-  .twin,.work{width:89%}.twin{grid-template-columns:38% 57%;gap:5%}.file{grid-template-columns:35% minmax(0,1fr)}
-  .file strong{font-size:.88rem}.workgrid{grid-template-columns:45% 50%;gap:5%}
+  .twin,.work{width:89%}.twin{grid-template-columns:38% 57%;gap:5%}
+  .workgrid{grid-template-columns:45% 50%;gap:5%}
   .intro{padding-bottom:max(12vw,12vh);width:86%}
 }
 @media(max-width:1000px){
@@ -273,7 +283,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  .nav.expanded>*{font-size:1.07rem}
  h1{font-size:10.8vw}.question{font-size:2.52vw}
  .headline .eyebrow{gap:9px;letter-spacing:.1em}.deco{width:2.85rem}
- .file{grid-template-columns:1fr;align-content:start}.file .thumb{aspect-ratio:2}
+
  .twin{gap:4%}.letterhead .eyebrow{font-size:.75rem}.letterhead{margin-bottom:19px}
  .stepsdata div{gap:6px}.workgrid{align-items:flex-start}
  .maparea{width:90%}.closetext{padding-left:0}.picks{gap:20px}.people .twin{grid-template-columns:38% 56%;gap:6%}
@@ -286,7 +296,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  .headline{text-align:center}.headline .eyebrow{justify-content:center;margin:0 auto 25px;font-size:.76rem;letter-spacing:.13em}
  .headline .deco{display:none}
  h1{font-size:clamp(5.4rem,min(18.9vw,13.2svh),8.6rem);left:0}
- h1 em{margin-left:.06em}
+ h1 span{margin-left:.06em}
  .question{margin:18px auto 21px;font-size:clamp(1.23rem,4.85vw,1.65rem);max-width:18em;line-height:1.17}
  .tv{width:min(92%,460px);margin:0 auto}.cta.start{min-height:51px;font-size:1rem;padding:0 26px}
  .etching{height:33vw;min-height:130px;mask-image:linear-gradient(transparent,#000 68%)}
@@ -305,7 +315,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  .pin{width:32px;height:32px}.pin .icon{width:16px}
  .foot .wide{justify-content:center;gap:19px}.foot .wide>span{width:100%;text-align:center}
  .answer{align-items:flex-start;flex-direction:column}
- .file{grid-template-columns:1fr}.deskfoot{gap:13px}
+ .deskfoot{gap:13px}
 }
 @media(max-width:540px){
  :root{--width:90%}body{font-size:1rem}
@@ -319,11 +329,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  h2{font-size:clamp(2.52rem,10vw,3.3rem)}h3{font-size:2rem}
  .letterhead .eyebrow{line-height:1.5}.letter{padding:23px}.stamp{margin:0;width:60px;height:70px}.mark{width:100px;top:12%}
  .from{margin-top:23px;padding-top:13px}.twin{gap:40px}
- .folders{padding:11px 6px 0;gap:1px}.folder{font-size:.88rem}
- .filegrid{padding:10px;gap:8px}.file{padding:7px;gap:6px}.file strong{font-size:.82rem}.file time{font-size:.8rem}
- .file .thumb{aspect-ratio:1.48}.bar,.status{padding:11px 14px;font-size:.88rem}
- .status{align-items:start;gap:12px;flex-wrap:wrap;min-height:107px}.status .link{padding-bottom:2px}#progress{max-width:100%}
- .solve{padding:23px 16px}.matchpictures i{width:35%}
+ .bar,.status{padding:10px 13px;font-size:.88rem}
  .steps button{font-size:.9rem;padding:9px 0;flex-direction:column;justify-content:flex-end;min-height:66px}
  .steps .icon{width:22px}.eyebrow{font-size:.75rem}
  .still figcaption{gap:4px}.cue{gap:11px;padding:12px 0}.compare{gap:7px}.compare button{font-size:.93rem;padding:8px 12px}
@@ -333,12 +339,164 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  .foot .wide{gap:17px 24px}.foot .brand{display:none}
  .caption{left:4%;right:4%;font-size:.91rem}
 }
-@media(max-width:360px){.question{font-size:1.14rem}.steps button{font-size:.82rem}.folders .folder{font-size:.77rem}.compare button{font-size:.875rem;padding:8px}.bar{padding:9px;font-size:.82rem}.picks{gap:12px}.cta{padding-inline:22px}}
+@media(max-width:360px){.question{font-size:1.14rem}.steps button{font-size:.82rem}.compare button{font-size:.875rem;padding:8px}.bar{padding:9px;font-size:.82rem}.picks{gap:12px}.cta{padding-inline:22px}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}
 }
 
 .query textarea:focus-visible{outline:none}.hintmatch{color:#c6ddd7;font-size:.95rem;margin-bottom:8px}#win{outline:none}
+/* Обложка и рассказ о коллекции */
+.intro{padding-top:clamp(34px,4.6vh,70px);padding-bottom:clamp(125px,10.5vw,202px)}
+h1{font-size:clamp(5rem,min(9.25vw,15vh),10.25rem)}
+h1 em{display:block;font:italic 400 clamp(1.75rem,3.07vw,3rem)/1.07 var(--serif);margin:clamp(14px,1.3vw,23px) 0 0 .11em;letter-spacing:-.036em}
+.headline .eyebrow{margin-bottom:clamp(24px,2.1vw,36px)}
+.question{font:400 clamp(1.1rem,1.52vw,1.45rem)/1.42 var(--text);max-width:22em;text-wrap:pretty;letter-spacing:-.017em;margin:clamp(20px,1.9vw,29px) 0 clamp(23px,2.1vw,34px)}
+.pageblock{width:min(85%,1250px);margin:auto}
+.problem{background:linear-gradient(180deg,#f5f3e8,#ecf2ef 32%,#e0edf1)}
+.problem .sectiontitle{max-width:1120px;margin-bottom:0}
+.problem .sectiontitle>p{max-width:820px}
+.problem .eyebrow svg:last-child{transform:scaleX(-1)}
+.facts{display:grid;grid-template-columns:1fr 1.28fr 1fr;border-block:1px solid var(--rule);margin:clamp(32px,3.35vw,54px) auto;padding:clamp(23px,2.7vw,41px) 0}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:end;align-items:center;text-align:center;padding:0 10px;gap:8px}
+.facts div+div{border-left:1px solid var(--rule)}
+.facts dd{font:400 clamp(2.4rem,4.2vw,4.35rem)/1.08 var(--serif);letter-spacing:-.046em}
+.facts dd i{font-size:.54em;letter-spacing:-.03em}
+.facts dt{color:#335750;font-size:1rem}
+.problemcopy{display:grid;grid-template-columns:1fr 1fr;gap:6%;max-width:1090px;margin:auto}
+.problemcopy code{font:500 .92em var(--mono);letter-spacing:-.035em}
+.letterlink{display:flex;gap:12px;align-items:center;width:fit-content;margin:36px auto 0;font-size:1.04rem;padding-bottom:6px}
+/* Сопоставление запросов */
+.try{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:6px 0 0}
+.try button{position:relative;text-align:left;line-height:1.35;font-size:.95rem;min-height:37px;padding:7px 0;border:none;text-decoration:underline dashed #e2eee575;text-underline-offset:5px}
+.try button:hover,.try [aria-pressed=true]{color:var(--sky);text-decoration-style:solid}
+.compare{margin:0 0 14px;gap:10px}
+.compare button{padding:9px 16px}
+.samples{border-top:1px solid #fff3;padding-top:16px;margin-top:22px}
+#sampletitle{color:#c3dad8;font-size:.92rem;line-height:1.4}
+#letterquery{color:var(--sky);font-size:.9rem;margin-top:12px}
+#workcopy .semantic{margin-top:13px;font-size:.94rem}
+.hit{text-align:left}
+.hit[aria-pressed=true]{border-color:#bde1d6a8;background:#d3f0ed10}
+.hit mark{color:#142f29;background:#cae2ee;padding:1px 0}
+#workcopy .hits p{font-size:1rem}
+.hintmatch{line-height:1.48}
+.answer .cta{flex:none}
+#workgrid:has(#searchpanel:not([hidden])) .still{position:sticky;top:24px}
+/* Проект и его читатели */
+.about{background:#e8eeea}
+.aboutlead,.byline{display:grid;grid-template-columns:30% auto;gap:7%;align-items:start}
+.aboutlead p{max-width:45em}
+.aboutlead p+p{margin-top:14px}
+.readers{margin:clamp(34px,4.3vw,72px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);gap:5%;padding:clamp(34px,3.2vw,52px) 0}
+.sketch{width:88px;height:60px;margin-left:-6px;margin-bottom:19px;stroke-width:1.28}
+.readers h3,.byline h3{font-size:clamp(1.8rem,2.35vw,2.3rem);letter-spacing:-.035em}
+.readers p{margin:13px 0 0;line-height:1.5;font-size:1.01rem}
+.byline{margin-bottom:24px}
+.byline .footnote{margin-top:5px;font-size:.94rem}
+.about summary{margin:0;border-top:1px solid var(--rule);padding:17px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:1.07rem}
+.about summary::-webkit-details-marker{display:none}
+.about summary:after{content:"+";font:400 1.7rem/1 var(--serif)}
+.about details[open] summary:after{content:"−"}
+.about details p{margin-top:22px;max-width:830px;font-size:.97rem}
+.sources{padding-left:1.1em}
+.sources a{text-decoration:underline;text-underline-offset:3px}
+.sources a:hover{text-decoration-color:var(--gold)}
+.closetext p+p{margin-top:-17px}
+@media(min-width:781px) and (max-width:1180px){
+ .pageblock{width:89%}
+ .filegrid{gap:15px 10px;padding:15px}
+ .facts dt{font-size:.92rem}
+ .intro{padding-bottom:max(12vw,12vh)}
+ .question{max-width:96%}
+ .readers{gap:4%}
+ .readers h3{font-size:2.85vw}
+ .aboutlead{grid-template-columns:32% auto;gap:5%}
+ .bundle{grid-template-columns:32% auto}
+}
+@media(min-width:781px) and (max-width:950px){
+ .formats{gap:6px}
+ .filegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .file .thumb{aspect-ratio:2}
+ .work .compare button{font-size:.92rem;padding:9px 12px}
+ .cta.start{font-size:.96rem;padding:0 21px}
+ .byline{grid-template-columns:22% auto;gap:4%}
+ .aboutlead h2{font-size:5.4vw}
+}
+@media(max-width:780px){
+ .intro{padding:34px 0 max(13.5vw,63px);gap:28px}
+ h1{font-size:clamp(4.5rem,min(19vw,12.5svh),8.6rem)}
+ h1 em{font-size:clamp(1.65rem,6.6vw,2.42rem);margin:12px auto 0}
+ .headline .eyebrow{margin-bottom:23px}
+ .question{max-width:23em;font-size:clamp(1rem,3.6vw,1.17rem);margin:18px auto 21px;line-height:1.4}
+ .pageblock{width:min(88%,600px)}
+ .problem .sectiontitle p{padding:0}
+ .facts{gap:0;padding:0}
+ .facts dd{font-size:1.85rem}
+ .facts dt{font-size:.92rem}
+ .facts div{padding:18px 4px;justify-content:start}
+ .problemcopy,.aboutlead,.byline{display:block}
+ .problemcopy p+p{margin-top:15px}
+ #workgrid:has(#searchpanel:not([hidden])) .still{position:static}
+ .aboutlead h2,.byline h3{margin-bottom:19px}
+ .readers{display:block;padding:4px 0}
+ .readers article{display:grid;grid-template-columns:16% auto;column-gap:5%;align-items:start;padding:25px 0}
+ .readers article+article{border-top:1px solid var(--rule)}
+ .sketch{width:100%;height:auto;margin:2px 0 0;grid-row:1/3}
+ .readers h3{font-size:clamp(1.5rem,5.6vw,1.88rem)}
+ .readers p{grid-column:2;font-size:1rem;margin-top:9px}
+ .byline .footnote{margin-top:11px}
+ .try button{min-height:43px}
+ .maparea{flex-direction:column;gap:26px;padding:65px 0}
+ .maparea .closetext{display:contents}
+ .maparea .closetext p{margin:0;max-width:none;text-align:center}
+ .maparea .closetext p+p{margin-top:-12px}
+ .maparea .closetext h2{text-align:center}
+ .maparea .closetext button{order:2}
+ .mapcap{margin-top:15px}
+ .letterlink{margin-top:25px}
+}
+@media(max-width:620px){
+ .facts{display:block;margin:27px 0}
+ .facts div{display:grid;grid-template-columns:48% 49%;gap:3%;text-align:left;padding:16px 0}
+ .facts div+div{border:0;border-top:1px solid var(--rule)}
+ .facts dd{grid-column:1;grid-row:1;font-size:clamp(1.58rem,6.1vw,2.1rem);white-space:nowrap;letter-spacing:-.05em}
+ .facts dt{grid-column:2;grid-row:1;font-size:.95rem;line-height:1.26}
+ .filegrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px;gap:14px 11px}
+ .file strong{font-size:.85rem}
+ .formats{padding:0 8px;gap:0;justify-content:space-evenly}
+ .formats button{padding:0 8px;font-size:.905rem;min-height:45px}
+ .bundle{display:block}
+ .recordimage{width:47%;aspect-ratio:1.6;margin:3px 4px 24px}
+ .status{align-items:flex-start;flex-wrap:wrap;gap:9px}
+ .status .link{min-height:31px;padding:5px 0}
+ .solve,#record{padding:19px 15px}
+ .deskfoot{margin-top:17px;gap:13px}
+}
+@media(max-width:540px){
+ .intro{padding:25px 0 max(12vw,48px);gap:24px}
+ h1{font-size:min(21vw,11.4svh)}
+ .headline .eyebrow{margin-bottom:20px}
+ .question{max-width:21em;text-wrap:balance;font-size:1.02rem;line-height:1.36}
+ .cta.start{font-size:1rem;min-height:49px}
+ .problem .eyebrow{gap:9px}
+ .problem .deco{width:11vw}
+ .readers article{grid-template-columns:15% auto}
+ .readers h3{font-size:clamp(1.36rem,6.5vw,1.9rem)}
+ .compare button{padding:9px 13px;font-size:.95rem}
+ .samples{padding-top:14px}
+ .work .semantic{padding:0 10px}
+ .answer .cta{flex:auto}
+}
+@media(max-width:365px){
+ .formats button{padding-inline:6px;font-size:.86rem}
+ .compare{gap:6px}
+ .compare button{padding-inline:8px}
+ .file strong{font-size:.765rem}
+ .facts dd{font-size:1.34rem}
+ .facts dt{font-size:.875rem}
+ .thumb time,.thumb b{font-size:.71rem}
+}
+@media(prefers-reduced-motion:reduce){#record{animation:none}}
 </style>
 </head>
 <body>
@@ -367,7 +525,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
 <header class="wide mast">
  <a href="#top" class="brand"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg>Царское Село</a>
  <nav id="menu" class="nav" aria-label="Разделы страницы">
-  <a href="#mess">Поиск записи</a><a href="#method">Как устроен архив</a><a href="#people">Люди в кадре</a><button type="button" data-open="about">О проекте</button>
+  <a href="#mess">Поиск записи</a><a href="#method">Как устроен архив</a><a href="#people">Люди в кадре</a><a href="#about">О проекте</a>
  </nav>
  <div class="utility">
   <button type="button" class="sound" id="sound" aria-label="Звуки телевизора и интерфейса" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="sndtext">Звук выкл.</span></button>
@@ -377,9 +535,9 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
 <div class="intro">
  <div class="headline">
   <div class="eyebrow"><svg class="deco" aria-hidden="true"><use href="#ornament"/></svg>Видеохроника 1990–2010-х</div>
-  <h1>Архив <em>времени</em></h1>
-  <p class="question">Как потерять 338&nbsp;ГБ видеохроники, <br>не удалив ни одного файла?</p>
-  <a href="#mess" class="cta start"><svg class="playicon" aria-hidden="true"><use href="#tri"/></svg>Начать поиск</a>
+  <h1>Архив <span>времени</span> <em>В кадре Царское Село</em></h1>
+  <p class="question">Как превратить 338&nbsp;ГБ разрозненных записей в&nbsp;архив, где нужный фрагмент можно найти по&nbsp;смыслу?</p>
+  <a href="#problem" class="cta start"><svg class="playicon" aria-hidden="true"><use href="#tri"/></svg>Пройти путь одной записи</a>
  </div>
  <div class="tv" role="group" aria-label="Телевизор. Нажмите на экран для паузы или поверните ручку, чтобы сменить кадр">
   <div class="set"></div>
@@ -391,7 +549,26 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
   <span class="tapelabel" aria-hidden="true">Царское Село</span><span id="slideName" class="sr" aria-live="polite">Екатерининский дворец</span>
  </div>
 </div>
-<a class="scrollcue" href="#mess" aria-label="Письмо из музея"><svg class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+<a class="scrollcue" href="#problem" aria-label="Что хранится на старых кассетах?"><svg class="icon" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></a>
+</section>
+<section class="problem grain" id="problem" aria-labelledby="problemTitle">
+ <div class="pageblock">
+  <div class="sectiontitle">
+   <div class="eyebrow"><svg class="deco" aria-hidden="true"><use href="#ornament"/></svg>Музейная хроника<svg class="deco" aria-hidden="true"><use href="#ornament"/></svg></div>
+   <h2 id="problemTitle">Что хранится <em>на&nbsp;старых кассетах?</em></h2>
+   <p>Пока в залах дворца шла реставрация, в мастерских работали тележурналисты. В их репортажах можно увидеть, как собирали панно, и услышать, почему мастер выбрал именно этот кусочек янтаря.</p>
+  </div>
+  <dl class="facts">
+   <div><dt>объём цифровой коллекции</dt><dd>338&nbsp;ГБ</dd></div>
+   <div><dt>годы съёмок</dt><dd>1990-е &ndash; 2010-е</dd></div>
+   <div><dt>аудио- и видеозаписей</dt><dd><i>около</i> 1&nbsp;000</dd></div>
+  </dl>
+  <div class="problemcopy">
+   <p>Записи оцифровали, но по имени <code>VTS_01_1.VOB</code> трудно угадать, кто в кадре. Один и тот же сюжет встречается под разными названиями. В поисках нескольких секунд разговора приходится пересматривать часы видео.</p>
+   <p>Мы создаём для музея-заповедника «Царское Село» архив, где можно задать вопрос своими словами и перейти к нужной минуте. Попробуйте найти один такой фрагмент вместе с нами.</p>
+  </div>
+  <a class="link letterlink" href="#mess"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 5l10 8L22 5"/></svg>Открыть письмо из музея</a>
+ </div>
 </section>
 <section id="mess" class="request grain" aria-labelledby="job">
  <div class="twin">
@@ -404,31 +581,47 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
     <text stroke="none" fill="currentColor" style="font:8px Georgia;letter-spacing:1.55px"><textPath href="#round" startOffset="6%">ЦАРСКОЕ СЕЛО</textPath></text>
     <use href="#crest" x="85" y="21" width="43" height="43"/></g>
    </svg>
-   <blockquote>Здравствуйте!<br><br>Очень нужна запись, где реставратор рассказывает, как восстанавливали Янтарную комнату. Кажется, это снимали в начале двухтысячных.<br><br>Сможете найти?</blockquote>
+   <blockquote>Здравствуйте!<br><br>Ищу репортаж из Янтарной мастерской. Помню, реставратор показывал, как подбирали оттенки янтаря для панно. Кажется, это снимали в начале двухтысячных.<br><br>Поможете найти?</blockquote>
    <div class="from"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 5l10 8L22 5"/></svg> Сотрудник музея «Царское Село»</div>
   </article>
   <div class="desk">
    <h2 id="job">Где эта <em>запись?</em></h2>
-   <p>Перед вами три папки. У одной съёмки несколько имён. Найдите кадр с янтарём, затем отметьте ту же съёмку в&nbsp;другой папке. Сравните кадры и длительность.</p>
+   <p>В каком репортаже мастер подбирает янтарь? Выберите подходящий кадр.</p>
    <div class="explorer">
-    <div class="bar"><span class="row"><svg class="icon" aria-hidden="true"><use href="#film"/></svg>Видео / Без описания</span><button class="retry" id="reset" title="Начать заново" aria-label="Начать задание заново"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg></button></div>
+    <div class="bar"><span class="row"><svg class="icon" aria-hidden="true"><use href="#film"/></svg><span id="filecount">6 записей</span></span><button class="retry" id="reset" title="Начать заново" aria-label="Начать задание заново"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></svg></button></div>
     <div id="game">
-     <div class="folders" aria-label="Папки с записями">
-      <button class="folder" data-dir="0" aria-pressed="true"><i></i>Кассеты VHS</button>
-      <button class="folder" data-dir="1" aria-pressed="false"><i></i>Диски DVD</button>
-      <button class="folder" data-dir="2" aria-pressed="false"><i></i>Копии MP4</button>
+     <div class="formats" role="group" aria-label="Формат записи">
+      <button data-filter="0" aria-pressed="true">Все записи</button>
+      <button data-filter="1" aria-pressed="false">VHS</button>
+      <button data-filter="2" aria-pressed="false">DVD</button>
+      <button data-filter="3" aria-pressed="false">MP4</button>
      </div>
-     <div class="filegrid" id="files"></div>
-     <div class="status"><p id="progress" role="status"></p><button id="hint" class="link">Подсказка</button></div>
+     <div class="filegrid" id="files" aria-label="Кадры из записей" role="group"></div>
+     <div class="status" id="guidance"><p id="progress" role="status">В каком кадре мастер держит янтарь?</p><button id="hint" class="link">Подсказка</button></div>
+     <div class="solve" id="solved" hidden>
+      <h3 id="win" tabindex="-1">Одна история. Три разных файла.</h3>
+      <p>Это один репортаж. Он сохранился на кассете VHS, на DVD и в копии MP4. Свяжем все три версии в одной карточке, чтобы сохранить каждую.</p>
+      <button class="cta small" id="merge">Объединить записи</button>
+     </div>
     </div>
-    <div class="solve" id="solved" hidden>
-      <div class="matchpictures" aria-hidden="true"><i><b>VHS</b></i><i><b>VOB</b></i><i><b>MP4</b></i></div>
-      <h3 id="win" tabindex="-1">Один сюжет, три версии</h3>
-      <p id="wintext"></p>
-      <a href="#method" class="cta small" id="merge">Собрать карточку записи</a>
+    <div id="record" hidden>
+     <div class="bundle">
+      <div class="recordimage" role="img" aria-label="Янтарь в руках реставратора"><time>12:48</time></div>
+      <div>
+       <div class="eyebrow">Карточка репортажа</div>
+       <h3 tabindex="-1" id="recordTitle">Янтарная мастерская</h3>
+       <p>Теперь все копии можно найти по одному названию.</p>
+      </div>
+     </div>
+     <dl class="versions">
+      <div><dt>VHS</dt><dd>Кассета 07</dd></div>
+      <div><dt>DVD</dt><dd>VTS_01_1.VOB</dd></div>
+      <div><dt>MP4</dt><dd>Копия_1.mp4</dd></div>
+     </dl>
+     <a class="cta small" id="dateLink" href="#method">Определить год съёмки</a>
     </div>
    </div>
-   <div class="deskfoot"><span class="footnote">Учебный пример. Кадры и даты условны.</span><a class="link" href="#method">Как мы разбираем архив</a></div>
+   <div class="deskfoot"><span class="footnote">Учебный пример. Кадры и даты условны.</span><a class="link" href="#method">К этапам работы</a></div>
   </div>
  </div>
 </section>
@@ -436,7 +629,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
  <div class="sectiontitle">
   <div class="eyebrow">За кулисами архива</div>
   <h2 id="how">От имени файла <em>к&nbsp;голосу</em></h2>
-  <p>Даже если найти нужную кассету, как отыскать на ней несколько секунд разговора? Проследите путь одного репортажа от&nbsp;папки до&nbsp;поисковой строки.</p>
+  <p>Репортаж длится почти 13&nbsp;минут. В какой момент реставратор говорит о цвете янтаря? Уточним год съёмки, расшифруем речь и найдём его слова.</p>
  </div>
  <div class="work">
   <div class="steps" role="group" aria-label="Этапы работы с архивом">
@@ -452,7 +645,7 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
    <div id="workcopy">
     <div id="datepanel">
      <h3>Что мы знаем о съёмке?</h3>
-     <p>Дата на компьютере может оказаться днём копирования. Сверяем подпись на кассете с титрами, объединяем версии в одной карточке и ставим сюжет в хронологию.</p>
+     <p>Компьютер может показывать дату копирования файла. Чтобы узнать, когда снимали репортаж, сверяем надпись на кассете с титрами.</p>
      <dl class="stepsdata">
       <div><dt>На кассете</dt><dd>«Царское Село. 2002»</dd></div>
       <div><dt>В титрах</dt><dd>Янтарная мастерская, 2002&nbsp;год</dd></div>
@@ -468,17 +661,23 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
     </div>
     <div id="searchpanel" hidden>
      <h3>Вернёмся к письму</h3>
-     <p>Вспомните просьбу из музея. Сравните, что найдут два способа поиска в одной расшифровке.</p>
-     <form class="query" id="query" role="search">
-      <textarea rows="1" aria-label="Запрос по расшифровке" autocomplete="off" id="search" maxlength="160" placeholder="Что вы помните о записи?" enterkeyhint="search">Как восстанавливали Янтарную комнату?</textarea>
-      <button type="submit" aria-label="Найти"><svg class="icon" viewBox="0 0 24 24"><use href="#lens"/></svg></button>
-     </form>
-     <div class="try"><button data-prompt="0">Из письма</button><button data-prompt="1">Подбор оттенка</button><button data-prompt="2">Как крепили детали?</button></div>
+     <p>В письме есть вопрос о цвете янтаря. Сравните, что найдут два способа поиска по одной и той же расшифровке.</p>
      <div class="compare" role="group" aria-label="Способ поиска">
        <button type="button" aria-pressed="true" data-mode="0">Точная фраза</button><button type="button" aria-pressed="false" data-mode="1">По смыслу</button>
      </div>
-     <div id="hits" role="status" class="hits"></div>
-     <div class="footnote">Демо по трём репликам. Здесь связи заданы вручную. В самом архиве модель переводит вопрос и фразы из видео в наборы чисел — векторы. Чем они ближе, тем вероятнее, что речь об одном и том же.</div>
+     <form class="query" id="query" role="search">
+      <textarea rows="1" aria-label="Запрос по расшифровке" autocomplete="off" id="search" maxlength="160" placeholder="Что вы помните о записи?" enterkeyhint="search">Как реставраторы подбирали оттенки янтаря?</textarea>
+      <button type="submit" aria-label="Найти"><svg class="icon" viewBox="0 0 24 24"><use href="#lens"/></svg></button>
+     </form>
+     <div id="hits" role="status" class="hits" aria-atomic="true"></div>
+     <div class="samples">
+      <div id="sampletitle">Фразы из расшифровки</div>
+      <div class="try" role="group" aria-labelledby="sampletitle">
+       <button data-prompt="0"></button><button data-prompt="1"></button><button data-prompt="2"></button>
+      </div>
+      <button id="letterquery" class="link" hidden>Вернуть вопрос из письма</button>
+     </div>
+     <div class="footnote">В учебном примере три реплики. Связи между вопросами и фрагментами заданы вручную. В архиве модель сравнивает смысл запроса и реплик в расшифровке.</div>
     </div>
    </div>
   </div>
@@ -508,11 +707,67 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
   </div>
  </div>
 </section>
+<section id="about" class="about grain" aria-labelledby="aboutTitle">
+ <div class="pageblock">
+  <div class="aboutlead">
+   <h2 id="aboutTitle">О <em>проекте</em></h2>
+   <div>
+    <p>«Архив времени» — проект студентов НИУ ВШЭ. По заказу музея-заповедника «Царское Село» мы создаём цифровой архив видеохроники 1990–2010-х годов.</p>
+    <p>Мы собираем сведения о съёмках, расшифровываем речь и связываем слова с точным временем в записи. Так в десятках интервью можно найти ответ на один вопрос и услышать его от самого участника событий.</p>
+   </div>
+  </div>
+  <div class="readers">
+   <article>
+    <svg viewBox="0 0 96 62" class="sketch" aria-hidden="true">
+     <path d="M4 57h88M8 53h80M12 49h72M13 21h70v4H13zM10 19 48 4l38 15H10Zm14-3 24-9 24 9H24ZM17 45h62M17 29h62m-64-2h66"/>
+     <path d="M18 29v16m4-16v16m9-16v16m4-16v16m8-16v16m10-16v16m8-16v16m4-16v16m9-16v16m4-16v16M15 47h66M45 45V35a3 3 0 0 1 6 0v10"/>
+     <ellipse cx="48" cy="12.5" rx="3" ry="2"/>
+    </svg>
+    <h3>Сотрудникам музея</h3>
+    <p>Найти слова реставратора для экскурсии или кадры открытия зала для выставки.</p>
+   </article>
+   <article>
+    <svg viewBox="0 0 96 62" class="sketch" aria-hidden="true">
+     <path d="m6 11 4 41q20-6 38 3 18-9 38-3l4-41-6 1M9 10Q30 5 48 15q14-9 36-6l-3 39q-17-3-33 5-15-9-35-5l-4-38ZM48 15v38M13 7q18-4 35 6Q64 2 81 6M16 17q14-3 26 3m-25 3q13-3 25 3m-25 3q13-3 25 3m-24 3q11-3 20 1m17-16q9-5 22-4m-22 8q9-5 22-4m-22 8q9-5 21-4m-21 8q9-5 21-4m-21 8q8-4 15-4m-12 17v9l4-3 3 2v-9"/>
+    </svg>
+    <h3>Исследователям</h3>
+    <p>Сопоставить свидетельства разных лет и проследить, как менялись методы реставрации.</p>
+   </article>
+   <article>
+    <svg viewBox="0 0 96 62" class="sketch" aria-hidden="true">
+     <rect x="11" y="12" width="72" height="41" rx="5"/><rect x="16" y="16" width="50" height="33" rx="5"/>
+     <path d="m35 3 11 9 14-9M20 53v4h8l2-4m34 0 2 4h8v-4M70 34h9m-9 3h9m-9 3h9m-9 3h9m-9 3h9M23 41l9-10 5 6 7-10 13 14H23ZM72 22l4-4m-4 11 4-3"/>
+     <circle cx="74" cy="20" r="3.5"/><circle cx="74" cy="27.5" r="3.1"/><circle cx="27" cy="25" r="2.6"/>
+    </svg>
+    <h3>Зрителям</h3>
+    <p>Заглянуть в мастерскую и познакомиться с людьми, чью работу мы видим в залах дворца.</p>
+   </article>
+  </div>
+  <div class="byline">
+   <h3>Команда</h3>
+   <div><p>Полина Авдеева, Артем Богданович, Ксения Войтова и Михаил Егоров</p>
+   <p class="footnote">Магистратура НИУ ВШЭ «Цифровые технологии в гуманитарных исследованиях»</p></div>
+  </div>
+   <details><summary>Материалы и источники</summary>
+   <p>Письмо, имена файлов, даты и реплики в задании придуманы для демонстрации. Иллюстрации телевизора, панорамы и рук мастера созданы с помощью ИИ. Слова Бориса Игдалова и Ираиды Ботт взяты из опубликованных интервью.</p>
+  <ul class="sources">
+   <li><a target="_blank" rel="noopener noreferrer" href="https://www.hse.ru/ma/dh/news/1203279853.html">НИУ ВШЭ о создании видеоархива</a></li>
+   <li><a target="_blank" rel="noopener noreferrer" href="https://www.tzar.ru/news/1682512709">Музей о двух флорентийских мозаиках</a></li>
+   <li><a target="_blank" rel="noopener noreferrer" href="https://www.pravmir.ru/hranitel-sokrovishh/">Борис Игдалов в интервью «Правмиру»</a></li>
+   <li><a target="_blank" rel="noopener noreferrer" href="https://www.gazetametro.ru/articles/sokrovischa-spasennye-i-utrachennye-v-moskve-pokazyvajut-raritety-iz-tsarskogo-sela-05-12-2025">Рассказ Ираиды Ботт для Metro</a></li>
+   <li><a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/cefb41ca8ca3e8950d55bdb9fd549d39/">Фильм музея на RUTUBE</a></li>
+   <li>Виды дворца и парка — из материалов проекта. Схема Царского Села — Наталья Бондарева, Nataturka.ru.</li>
+  </ul>
+ </details>
+
+ </div>
+</section>
 <section class="closing grain" id="archive" aria-labelledby="collection">
  <div class="maparea">
   <div class="closetext">
    <h2 id="collection">А что найдёте <em>вы?</em></h2>
-   <p>Все 338&nbsp;ГБ на месте. Но без имён, дат и расшифровок голос мастера легко потерять. Мы собираем хронику, чтобы каждый мог узнать, кто и как возвращал Царскому Селу его облик. Выберите место на плане, и мы предложим первый вопрос для поиска.</p>
+   <p>Мы начали с одного вопроса о Янтарной комнате. Какие ещё истории хранят стены дворцов, реставрационные мастерские и аллеи царскосельских парков?</p>
+   <p>Выберите место на карте и узнайте, с какого вопроса может начаться ваше знакомство с&nbsp;архивом.</p>
    <button class="cta" id="goArchive"><svg class="icon" aria-hidden="true"><use href="#film"/></svg>Открыть видеоархив</button>
   </div>
   <figure>
@@ -529,26 +784,8 @@ summary{cursor:pointer;border-bottom:1px solid var(--rule);padding-bottom:8px;ma
 <footer class="foot"><div class="wide">
   <a href="#top" class="brand"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg>Царское Село</a>
   <span>«Архив времени» — проект студентов НИУ ВШЭ</span>
-  <button class="link" data-open="about">О проекте и источниках</button><a href="#top" class="link">В начало</a>
+  <a class="link" href="#about">О проекте и источниках</a><a href="#top" class="link">В начало</a>
 </div></footer>
-<dialog id="about" aria-labelledby="aboutTitle">
- <button class="close" aria-label="Закрыть"><svg class="icon"><use href="#cut"/></svg></button>
- <div class="eyebrow">О проекте</div>
- <h2 id="aboutTitle">В кадре <em>Царское Село</em></h2>
- <p>«Архив времени» — проект Полины Авдеевой, Артема Богдановича, Ксении Войтовой и Михаила Егорова, студентов магистратуры НИУ ВШЭ «Цифровые технологии в гуманитарных исследованиях».</p>
- <p>По заказу музея-заповедника «Царское Село» мы разрабатываем цифровой архив видеохроники 1990–2010-х годов. Собираем описания, расшифровываем речь и создаём поиск по смыслу, чтобы исследователь или экскурсовод мог вернуться к словам участника событий.</p>
- <p>Письмо, имена файлов, даты и реплики в задании придуманы для демонстрации. Иллюстрации телевизора, панорамы и рук мастера созданы с помощью ИИ. Слова Бориса Игдалова и Ираиды Ботт взяты из опубликованных интервью.</p>
- <details><summary>Материалы и источники</summary>
-  <ul class="sources">
-   <li><a target="_blank" rel="noopener noreferrer" href="https://www.hse.ru/ma/dh/news/1203279853.html">НИУ ВШЭ о создании видеоархива</a></li>
-   <li><a target="_blank" rel="noopener noreferrer" href="https://www.tzar.ru/news/1682512709">Музей о двух флорентийских мозаиках</a></li>
-   <li><a target="_blank" rel="noopener noreferrer" href="https://www.pravmir.ru/hranitel-sokrovishh/">Борис Игдалов в интервью «Правмиру»</a></li>
-   <li><a target="_blank" rel="noopener noreferrer" href="https://www.gazetametro.ru/articles/sokrovischa-spasennye-i-utrachennye-v-moskve-pokazyvajut-raritety-iz-tsarskogo-sela-05-12-2025">Рассказ Ираиды Ботт для Metro</a></li>
-   <li><a target="_blank" rel="noopener noreferrer" href="https://rutube.ru/video/cefb41ca8ca3e8950d55bdb9fd549d39/">Фильм музея на RUTUBE</a></li>
-   <li>Виды дворца и парка — из материалов проекта. Схема Царского Села — Наталья Бондарева, Nataturka.ru.</li>
-  </ul>
- </details>
-</dialog>
 <dialog id="guest" aria-labelledby="guestTitle">
  <button class="close" aria-label="Закрыть"><svg class="icon"><use href="#cut"/></svg></button>
  <div class="eyebrow">Видеоархив Царского Села</div>
@@ -572,7 +809,7 @@ function menu(open){
 $('#burger').onclick=()=>menu(!$('#menu').classList.contains('expanded'));
 document.addEventListener('click',e=>{if(!e.target.closest('.burger'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#menu').classList.contains('expanded')){menu(false);$('#burger').focus()}});
-$$('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+
 $$('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
  d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
@@ -624,51 +861,115 @@ setInterval(()=>{
  elapsed++;$('#vhsclock').textContent=new Date(elapsed*1000).toISOString().slice(11,19);
  if(elapsed-lastChannel>=12)change(1,false)
 },1000);
-// Папки. Только тренировочные данные, без доступа к внутреннему хранилищу.
-const folders=[
- [['Кассета 04','17:09','park','На плёнке прогулка по парку. Посмотрите, где мастер держит пластинку на свету.'],['Кассета 07','12:48','amber']],
- [['VTS_01_1.VOB','12:48','amber'],['VTS_02_1.VOB','08:36','columns','Здесь снимают фасад дворца. Нужен репортаж из мастерской.']],
- [['Видео_2.mp4','12:48','palace','У съёмки такая же длина, но это зимний вид дворца. Совпадения по времени мало.'],['Копия_1.mp4','12:48','amber']]
+// Один выбор открывает все версии сюжета, даже после фильтрации.
+const samples=[
+ ['Кассета 04',1,'17:09','park','Прогулка по парку','На плёнке прогулка по парку. Поищите кадр из мастерской.'],
+ ['Копия_1.mp4',3,'12:48','amber','Янтарь в руках мастера'],
+ ['VTS_02_1.VOB',2,'08:36','columns','Атланты на фасаде','Это фасад дворца. Мастера снимали в помещении.'],
+ ['VTS_01_1.VOB',2,'12:48','amber','Янтарь в руках мастера'],
+ ['Видео_2.mp4',3,'12:48','palace','Дворец зимой','Камера снимает дворец зимой. Вспомните, что мастер держал в руках.'],
+ ['Кассета 07',1,'12:48','amber','Янтарь в руках мастера']
 ];
-let marked=null;
-const dirnames=['кассет VHS','дисков DVD','копий MP4'];
+const formatNames=['Все записи','VHS','DVD','MP4'];
+const grid=$('#files'), game=$('#game'), solved=$('#solved'), record=$('#record');
+let found=false, joining=false, runNumber=0;
 function message(s){$('#progress').textContent=s}
-function showFiles(dir,move=false){
- select('dir',dir);
- const box=$('#files');box.replaceChildren();
- folders[dir].forEach(([name,time,img,wrong],k)=>{
-  const b=document.createElement('button');b.className='file';b.dataset.item=String(k);
-  const chosen=marked===dir&&!wrong;b.setAttribute('aria-pressed',String(chosen));
-  b.innerHTML='<span class="thumb" style="background-image:var(--'+img+')" aria-hidden="true"></span><span><strong>'+name+'</strong><time>'+time+'</time></span>';
-  b.setAttribute('aria-label',name+', '+time+'. '+({park:'В парке',amber:'Янтарь в руках мастера',columns:'На фасаде дворца',palace:'Дворец зимой'}[img]));
-  b.onclick=()=>{
-
-   if(wrong){message(wrong);return}
-   if(marked===dir){marked=null;b.setAttribute('aria-pressed','false');message('Отметка снята. Выберите кадр с янтарём.');return}
-   if(marked===null){
-    marked=dir;b.setAttribute('aria-pressed','true');message('Отмечено: '+name+'. Теперь откройте другую папку и найдите этот же кадр.');fx('ok');return
-   }
-   const first=folders[marked].find(a=>a[2]==='amber')[0];
-   $('#game').hidden=true;$('#solved').hidden=false;
-   $('#wintext').textContent='«'+first+'» и «'+name+'» — один репортаж. Он сохранился на кассете VHS, на DVD в файле VOB и в копии MP4. Свяжем все три версии, сохранив каждую.';
-   $('#win').focus({preventScroll:true});fx('ok');
-  };
-  box.appendChild(b)
+const tiles=samples.map(([name,fmt,duration,img,alt,wrong],index)=>{
+ const tile=document.createElement('button');
+ tile.type='button';tile.className='file';
+ tile.dataset.item=index;
+ tile.setAttribute('aria-label',name+', '+formatNames[fmt]+', '+duration+'. '+alt);
+ tile.innerHTML='<span class="thumb" style="background-image:var(--'+img+')"><b>'+formatNames[fmt]+'</b><time>'+duration+'</time></span><strong>'+name+'</strong>';
+ tile.onclick=()=>{
+  if(found)return;
+  grid.querySelector('.miss')?.classList.remove('miss');
+  if(wrong){tile.classList.add('miss');message(wrong);return}
+  revealCopies();
+ };
+ grid.appendChild(tile);return tile
+});
+function applyFilter(n){
+ select('filter',n);
+ tiles.forEach((tile,i)=>{
+  tile.hidden=!!n&&samples[i][1]!==n;
+  tile.classList.remove('miss','copy');tile.disabled=false
  });
- message(marked===null?'Выберите съёмку из мастерской.':marked===dir?'Первая версия уже отмечена. Смените папку.':'Сравните с записью из папки '+dirnames[marked]+'. Какой кадр повторяется?');
+ $('#filecount').textContent=n?'2 записи · '+formatNames[n]:'6 записей';
+ message(n?'Выберите кадр из мастерской.':'Можно выбрать любой из шести кадров.')
 }
-$$('[data-dir]').forEach(b=>b.onclick=()=>showFiles(+b.dataset.dir));
-$('#hint').onclick=()=>message(marked===null?'Ищите руки с золотистой пластинкой. Длительность съёмки — 12:48.':'В папке «'+(marked===1?'Копии MP4» выберите «Копия_1.mp4».':'Диски DVD» выберите «VTS_01_1.VOB».'));
-$('#reset').onclick=()=>{marked=null;$('#game').hidden=false;$('#solved').hidden=true;showFiles(0);setStep(0);$('#answer').hidden=true;$('#search').value=prompts[0];mode=0};
-showFiles(0);
+function revealCopies(){
+ found=true;
+ applyFilter(0);
+ $('#filecount').textContent='Найдено 3 версии';
+ $('.formats').hidden=true;
+ $('#guidance').hidden=true;
+ grid.classList.add('matched');
+ tiles.forEach((tile,i)=>{
+   tile.disabled=true;
+   if(samples[i][3]==='amber')tile.classList.add('copy')
+ });
+ solved.hidden=false;
+ $('#win').focus({preventScroll:true});
+ if(solved.getBoundingClientRect().bottom>innerHeight-14)go(solved,'center');
+ fx('ok')
+}
+$$('[data-filter]').forEach(b=>b.onclick=()=>applyFilter(+b.dataset.filter));
+$('#hint').onclick=()=>message('Посмотрите, где мастер держит золотистую пластинку на свету.');
+$('#reset').onclick=()=>{
+ runNumber++;
+ grid.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ found=false;joining=false;
+ game.hidden=false;record.hidden=true;solved.hidden=true;
+ $('#merge').disabled=false;
+ $('.formats').hidden=false;$('#guidance').hidden=false;grid.classList.remove('matched');
+ applyFilter(0);resetQuery();setStep(0);
+};
+$('#merge').onclick=async()=>{
+ if(!found||joining)return;
+ joining=true;
+ const token=++runNumber;
+ const copies=tiles.filter(t=>t.classList.contains('copy'));
+ const center=grid.getBoundingClientRect();
+ $('#merge').disabled=true;
+ if(!reduced.matches&&grid.animate){
+  const motions=tiles.map(t=>{
+   const r=t.getBoundingClientRect();
+   const x=center.left+center.width/2-r.left-r.width/2;
+   const y=center.top+center.height/2-r.top-r.height/2;
+   const i=copies.indexOf(t);
+   return t.animate(i<0?[{opacity:.35},{opacity:0}]:[
+    {transform:'translate(0,0)',opacity:1},
+    {transform:'translate('+x+'px,'+y+'px) rotate('+(i-1)*6+'deg)',opacity:1,offset:.77},
+    {transform:'translate('+x+'px,'+y+'px)',opacity:1}
+   ],{duration:570,easing:'ease-in-out',fill:'forwards'})
+  });
+  await Promise.allSettled(motions.map(a=>a.finished));
+  motions.forEach(a=>a.cancel())
+ }
+ if(token!==runNumber)return;
+ game.hidden=true;record.hidden=false;joining=false;
+ $('#filecount').textContent='1 сюжет · 3 версии';setStep(0);
+ $('#recordTitle').focus({preventScroll:true});
+ if(record.getBoundingClientRect().top<6||record.getBoundingClientRect().bottom>innerHeight-12)go(record,'center');
+ fx('ok')
+};
+applyFilter(0);
 // Датировка, три реплики и демонстрация двух способов поиска
 const lines=[
  {time:'01:14',text:'Перед нами старый снимок. На нём видно, как шёл узор на панно.',tags:/фото|сним|довоен|стар|черно|фотог|план|проект|эскиз|узор|докумен|источник|чертеж|изображ|образец|панно|сначала|начина/},
  {time:'04:26',text:'Я брал по кусочку, подносил к окну. Рядом два одинаковых, а на просвет один совсем рыжий.',tags:/цвет|янтар|комнат|оттен|тон|воссозда|восстан|реставр|мастер|свет|рыж|кусоч|подбира|подбор|окн|подобра|окраск|золот|камн|работ|интерв|мастерск/},
  {time:'09:32',text:'Пластинки подгоняли одну к другой, потом приклеивали к основе. Видите, шва почти нет.',tags:/креп|монтаж|стык|соедин|кле|собира|шов|шв|пластин|прикреп|собра|детал|подгон|техник|уклад|устанавл|основ|прикл|сборк/}
 ];
-const prompts=['Как восстанавливали Янтарную комнату?','Как мастер подбирал оттенки?','Как крепили детали?'];
+const letterQuestion='Как реставраторы подбирали оттенки янтаря?';
+const prompts=[
+ ['Старый снимок','Подносил к окну','Приклеивали к основе'],
+ ['По каким фотографиям восстанавливали узор?',letterQuestion,'Как крепили детали панно?']
+];
 let step=0,mode=0;
+const searchField=$('#search');
+function resetQuery(){
+ mode=0;searchField.value=letterQuestion;$('#hits').replaceChildren()
+}
 function frame(k){
  $('#caption').hidden=k<0;$('#strip').dataset.part=String(k);
  $('#caption').textContent=k<0?'':lines[k].text;
@@ -686,55 +987,104 @@ function setStep(n,scroll=false){
  if(scroll)go(n===2&&innerWidth<781?$('#searchpanel'):$('.steps'))
 }
 $$('[data-step]').forEach(b=>b.onclick=()=>setStep(+b.dataset.step,true));
-$('#merge').onclick=()=>setStep(0);
+$('#dateLink').onclick=()=>setStep(0);
 $('#datebtn').onclick=()=>{fx('ok');setStep(1,true)};
-$('#transbtn').onclick=()=>{mode=0;setStep(2,true)};
+$('#transbtn').onclick=()=>{resetQuery();setStep(2,true)};
 const clean=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
-function find(m){
- mode=m;select('mode',m);
- const q=clean($('#search').value),hits=$('#hits');hits.replaceChildren();
- $('#answer').hidden=true;frame(-1);
- const info=document.createElement('p');hits.append(info);
- if(!q){info.textContent='Введите вопрос или выберите один из примеров.';return}
+const exactMatch=(line,q)=>(' '+clean(line)+' ').includes(' '+q+' ');
+const examples=$$('[data-prompt]');
+const explanations=[
+ 'Старый снимок помог мастерам восстановить рисунок панно.',
+ 'В реплике нет слов «оттенок» и «янтарь». Мастер объясняет, как различал цвета, когда смотрел на кусочки на просвет.',
+ 'Тот же приём описан другими словами. Мастер говорит, что пластинки приклеивали к основе.'
+];
+// Результаты для демонстрации привязаны к трём учебным фрагментам.
+function rankMatches(q,semantic){
+ if(!q)return [];
  const words=q.split(' ').filter(w=>w.length>=3&&!['как','чем','это','был','его','она','или','для','они','про','что','где','какой','какие','почему','при','чтобы'].includes(w));
- let ranked=lines.map((l,i)=>{
-   let exact=clean(l.text).includes(q);
+ const sample=semantic?prompts[1].findIndex(x=>clean(x)===q):-1;
+ const ranks=lines.map((l,i)=>{
+   const exact=exactMatch(l.text,q);
    let score=exact?100:0;
-   if(m)words.forEach(w=>{if(l.tags.test(w))score+=(i===1&&/янтар|комнат/.test(w)) ? .35 : 2;else if(clean(l.text).split(' ').includes(w))score+=1});
-   return {i,score};
- }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+   if(semantic&&!exact){
+    if(sample!==-1)score=sample===i?10:0;
+    else words.forEach(w=>{
+     if(l.tags.test(w))score+=/янтар|комнат|панно|мастер|реставр|восстан|воссозда/.test(w)?.35:2;
+     else if(clean(l.text).split(' ').includes(w))score+=1
+    })
+   }
+   return {i,score,exact}
+ }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score);
+ return ranks.filter(r=>r.score>=ranks[0].score*.8)
+}
+function find(m){
+ mode=m;select('mode',m);sizeQuery();
+ const q=clean(searchField.value),hits=$('#hits');
+ hits.replaceChildren();$('#answer').hidden=true;frame(-1);
+ $('#sampletitle').textContent=m?'Попробуйте другие вопросы':'Попробуйте точные фразы из записи';
+ examples.forEach((b,i)=>{
+  b.textContent=prompts[m][i];
+  b.setAttribute('aria-pressed',String(clean(b.textContent)===q))
+ });
+ $('#letterquery').hidden=q===clean(letterQuestion);
+ const info=document.createElement('p');hits.append(info);
+ if(!q){info.textContent='Введите запрос или выберите пример ниже.';return}
+ const ranked=rankMatches(q,m);
  if(!ranked.length){
-  info.textContent=m?'В трёх учебных репликах такой темы нет. Спросите об узоре, оттенке или креплении пластин.':'Такой фразы в расшифровке нет. Мастер мог сказать об этом другими словами.';
-  if(!m){const b=document.createElement('button');b.className='link';b.textContent='Искать по смыслу';b.onclick=()=>find(1);hits.append(b)}
+  info.textContent=m?'В трёх учебных репликах такой темы нет. Спросите об узоре, оттенке или креплении пластин.':'Совпадений нет. Возможно, реставратор говорил об этом другими словами.';
+  if(!m){
+   const b=document.createElement('button');b.type='button';b.className='cta pale small semantic';
+   b.textContent='Попробовать поиск по смыслу';
+   b.onclick=()=>{find(1);$('[data-mode="1"]').focus({preventScroll:true});fx('ok')};
+   hits.append(b)
+  }
   return
  }
- const best=ranked[0].score;ranked=ranked.filter(x=>x.score>=best*.8);
- info.textContent=ranked.length>1?'Подходящие реплики':(mode?'Ближайший фрагмент':'Есть точное совпадение')+' в записи за 2002 год';
+ info.textContent=ranked.length>1?'Подходящие реплики':(ranked[0].exact?'Точное совпадение':'Фрагмент по смыслу');
+ const note=document.createElement('div');note.className='hintmatch';
  function choose(i){
-   frame(i);$$('.hit').forEach(b=>{b.classList.toggle('on',+b.dataset.result===i);b.setAttribute('aria-pressed',String(+b.dataset.result===i))});
-   $('#answer').hidden=false;$('#answertext').textContent=['На снимке сохранился узор. А как понять, какого цвета он был?','Теперь на письмо можно ответить. «Нашли! Янтарная мастерская, 2002 год. Начните с 04:26».','Мы узнали, как исчезает шов между пластинками. Кто выполнял эту работу?'][i]
+   frame(i);select('result',i);
+   $('#answer').hidden=false;
+   $('#answertext').textContent=[
+    'На снимке сохранился узор. А как понять, какого цвета он был?',
+    'Теперь можно ответить музею. «Нашли! Янтарная мастерская, 2002 год. Начните с 04:26».',
+    'Мы узнали, как исчезает шов между пластинками. Кто выполнял эту работу?'
+   ][i];
+   note.hidden=!m||exactMatch(lines[i].text,q);
+   note.textContent=note.hidden?'':explanations[i]
  }
- ranked.forEach(({i})=>{
-   const b=document.createElement('button');b.className='hit';b.dataset.result=i;b.innerHTML='<time>'+lines[i].time+'</time><span>'+lines[i].text+'</span>';
+ ranked.forEach(({i,exact})=>{
+   const b=document.createElement('button');b.className='hit';b.dataset.result=i;
+   const time=document.createElement('time');time.textContent=lines[i].time;
+   const excerpt=document.createElement('span');const t=lines[i].text;
+   const parts=Array.from(t.matchAll(/[а-яёa-z0-9]+/gi));
+   const words=q.split(' ');
+   const start=exact?parts.findIndex((_,j)=>words.every((w,k)=>parts[j+k]&&clean(parts[j+k][0])===w)):-1;
+   if(start>=0){
+    const from=parts[start].index,last=parts[start+words.length-1],to=last.index+last[0].length;
+    const mark=document.createElement('mark');mark.textContent=t.slice(from,to);
+    excerpt.append(t.slice(0,from),mark,t.slice(to))
+   }else excerpt.textContent=t;
+   b.append(time,excerpt);
    b.onclick=()=>{choose(i);go($('#strip'),'center')};hits.append(b)
  });
- if(m&&best<100&&ranked.length===1){
-  const match=document.createElement('div');match.className='hintmatch';
-  match.textContent=['Мастер говорит о старом снимке. Это подсказка к вопросу об источниках для реконструкции.', 'Слов «восстановление» и «оттенок» здесь нет. Мастер описывает, как выбирал янтарь, сравнивая кусочки на просвет.', 'Слово «крепить» в этой реплике заменяет описание действия — «приклеивали к основе».'][ranked[0].i];
-  hits.append(match)
- }
- choose(ranked[0].i);
+ hits.append(note);
+ choose(ranked[0].i)
 }
 function sizeQuery(){
- const field=$('#search');if(!field.offsetWidth)return;
- field.style.height='auto';field.style.height=field.scrollHeight+'px';
+ if(!searchField.offsetWidth)return;
+ searchField.style.height='auto';searchField.style.height=searchField.scrollHeight+'px';
 }
 window.addEventListener('resize',sizeQuery);
-$('#search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#query').requestSubmit()}};
-$('#query').onsubmit=e=>{e.preventDefault();$('#search').blur();find(mode);if(innerWidth<781)go($('#query'))};
-$$('[data-prompt]').forEach(b=>b.onclick=()=>{$('#search').value=prompts[+b.dataset.prompt];find(mode)});
-$$('[data-mode]').forEach(b=>b.onclick=()=>find(Number(b.dataset.mode)));
-$('#search').oninput=()=>{sizeQuery();if(step===2)find(mode)};
+searchField.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#query').requestSubmit()}};
+$('#query').onsubmit=e=>{e.preventDefault();searchField.blur();find(mode);if(innerWidth<781)go($('#query'))};
+examples.forEach(b=>b.onclick=()=>{
+ searchField.value=prompts[mode][+b.dataset.prompt];find(mode);
+ if($('#query').getBoundingClientRect().top<0)go($('#query'))
+});
+$('#letterquery').onclick=()=>{resetQuery();find(0);searchField.focus({preventScroll:true});go($('#searchpanel'))};
+$$('[data-mode]').forEach(b=>b.onclick=()=>find(+b.dataset.mode));
+searchField.oninput=()=>{if(step===2)find(mode)};
 const speakers=[
  ['«…полутона должны быть найдены в камушках, которые лежат у тебя, как палитра, на столе».','Борис Игдалов, художник-реставратор','А когда одну из пропавших мозаик вернули в Царское Село, её новая версия была уже готова. Представьте, каково было впервые положить их рядом.','amber'],
  ['«Нашей радости не было предела, но параллельно мы грустили…»','Ираида Ботт, заместитель директора музея по научной работе на момент съёмки','В музее долго ждали подлинник. Но что теперь делать с работой мастеров? В итоге показали обе мозаики. Подлинник поставили на мольберте рядом с воссозданной картиной.','museum']
